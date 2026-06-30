@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хаджиев Жасур | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        /* --- КАСТОМНЫЕ СТИЛИ ДЛЯ КИСЛОТНОГО/НЕОНОВОГО РЕЖИМА --- */
+        :root {
+            /* ЯРКАЯ ТЕМА (ПО УМОЛЧАНИЮ) */
+            --bg-main: #7ac403;
+            /* Токсично-зеленый лайм */
+            --bg-grid: #00cc52;
+            --text-main: #000000;
+            --text-muted: #1f1f1f;
+            --card-bg: rgba(0, 0, 0, 0.07);
+            --card-border: #000000;
+            --accent: #ffff00;
+            /* Кислотно-желтый */
+        }
+
+        .dark {
+            /* ТЕМНАЯ ТЕМА (ДАРК МОД) */
+            --bg-main: #0a0a0c;
+            /* Глубокий кибер-черный */
+            --bg-grid: #15151a;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --card-bg: #121216;
+            --card-border: #27272a;
+            --accent: #00ff66;
+            /* Неоново-зеленый */
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: linear-gradient(var(--bg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .custom-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--card-border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0px var(--card-border);
+        }
+
+        .glow-text {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen">
+
+    <header
+        class="sticky top-0 z-50 backdrop-blur-md bg-opacity-80 border-b-2 border-black dark:border-zinc-800 bg-emerald-500 dark:bg-zinc-950 text-black dark:text-white transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" class="font-black tracking-wider text-xl">X.ЖАСУР</a>
+
+            <nav class="hidden md:flex space-x-6 font-bold text-sm">
+                <a href="#about" class="hover:underline">Обо мне</a>
+                <a href="#projects" class="hover:underline">Проекты</a>
+            </nav>
+
+            <button id="theme-toggle"
+                class="p-2 border-2 border-black dark:border-white rounded-xl bg-yellow-400 dark:bg-zinc-800 text-black dark:text-white font-bold text-xs uppercase tracking-wider active:translate-y-0.5 transition-all">
+                Theme 🌓
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-20">
+
+        <section id="about" class="py-8 grid md:grid-cols-3 gap-8 items-center">
+            <div class="md:col-span-2 space-y-4">
+                <span
+                    class="bg-black text-white dark:bg-white dark:text-black text-xs font-black px-2.5 py-1 rounded uppercase tracking-widest">Frontend
+                    Developer</span>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-none">
+                    Привет, я <span class="glow-text">Хаджиев Жасур</span>
+                </h1>
+                <p class="text-lg font-medium max-w-xl opacity-90">
+                    Делаю дерзкие, быстрые и адаптивные сайты. Верстаю на HTML, CSS, Tailwind CSS и пишу интерактивный
+                    JavaScript. Никакой скуки — только жесткий код и топовый UI.
+                </p>
+            </div>
+            <div
+                class="custom-card rounded-2xl p-6 flex flex-col items-center justify-center aspect-square bg-zinc-900 text-white border-4 border-black">
+                <span class="text-6xl mb-2">💻</span>
+                <span class="font-black text-xl tracking-widest text-center">CODE MACHINE</span>
+            </div>
+        </section>
+
+        <section id="projects" class="scroll-mt-24 space-y-8">
+            <div class="text-left">
+                <h2 class="text-3xl font-black uppercase tracking-wide">Мои Топовые Спецпроекты</h2>
+                <div class="h-1.5 w-20 bg-black dark:bg-white mt-2"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <div class="custom-card rounded-2xl p-6">
+                    <div
+                        class="h-48 bg-black rounded-xl mb-4 flex flex-col items-center justify-center relative overflow-hidden p-4 text-center border-2 border-black dark:border-zinc-800">
+                        <span class="text-emerald-400 font-black text-2xl mb-1 tracking-widest">CYBER NEON</span>
+                        <span
+                            class="text-[10px] text-fuchsia-400 bg-fuchsia-950/50 px-2 py-0.5 rounded border border-fuchsia-500/30">JS
+                            / INTERACTIVE</span>
+                    </div>
+                    <h3 class="text-2xl font-black">Cyber Neon Interface</h3>
+                    <p class="text-sm font-medium mt-2 opacity-80">Экстремальный неон, кастомные ховеры и встроенный
+                        калькулятор сроков на чистом JavaScript.</p>
+                    <div class="mt-6">
+                        <a href="https://areter515-ops.github.io/cyber-neon/%D0%BC%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82/"
+                            target="_blank"
+                            class="inline-block px-4 py-2 bg-black text-white dark:bg-white dark:text-black font-black text-xs uppercase tracking-wider rounded-lg border border-black hover:bg-zinc-800 transition-colors">
+                            Demo Live ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="custom-card rounded-2xl p-6">
+                    <div
+                        class="h-48 bg-zinc-950 rounded-xl mb-4 flex flex-col items-center justify-center relative overflow-hidden p-4 text-center border-2 border-black dark:border-zinc-800">
+                        <span class="text-amber-400 font-serif italic text-2xl mb-1 tracking-wide">Luxury Minimal</span>
+                        <span class="text-[10px] text-zinc-400 bg-zinc-900 px-2 py-0.5 rounded">QUIET LUXURY</span>
+                    </div>
+                    <h3 class="text-2xl font-black">Luxury Minimal Design</h3>
+                    <p class="text-sm font-medium mt-2 opacity-80">Дорогой минимализм в графитовых тонах с интерактивным
+                        генератором концепций.</p>
+                    <div class="mt-6">
+                        <a href="https://areter515-ops.github.io/cyber-neon/%D0%BC%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%202/"
+                            target="_blank"
+                            class="inline-block px-4 py-2 bg-black text-white dark:bg-white dark:text-black font-black text-xs uppercase tracking-wider rounded-lg border border-black hover:bg-zinc-800 transition-colors">
+                            Demo Live ↗
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t-2 border-black dark:border-zinc-800 mt-20 bg-black text-white py-8">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="text-xs font-bold text-zinc-500 uppercase tracking-widest">© 2026 Хаджиев Жасур. No rights
+                    reserved.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 font-black text-xs uppercase tracking-wider">
+                <a href="https://t.me/Xadj1ev10" target="_blank"
+                    class="hover:text-emerald-400 transition-colors">Telegram</a>
+                <a href="https://instagram.com/01.xadj1yev" target="_blank"
+                    class="hover:text-emerald-400 transition-colors">Instagram</a>
+                <a href="mailto:areter515@gmail.com" class="hover:text-emerald-400 transition-colors">Gmail</a>
+                <a href="https://github.com/areter515-ops" target="_blank"
+                    class="hover:text-emerald-400 transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+            } else {
+                htmlElement.classList.add('dark');
+            }
+        });
+    </script>
+</body>
+
+</html>
